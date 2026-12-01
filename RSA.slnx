@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="RSACore/RSACore.vcxproj" Id="c2338da4-6f0c-44d7-862b-d6ecabe33fc7" />
+  <Project Path="RSAFileCrypt/RSAFileCrypt.vcxproj" Id="d0496af8-4672-4731-8f0a-50a46f778790" />
+  <Project Path="RSAProtocols/RSAProtocols.vcxproj" Id="6bcc2918-ea8f-42d3-bd45-2b8aa60fd98f" />
+</Solution>

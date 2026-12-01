@@ -1,0 +1,33 @@
+#include "TCPOutbound.hpp"
+#include <iostream>
+std::shared_ptr<TCPOutbound> TCPOutbound::create(boost::asio::io_context& io_ctx)
+{
+    return std::make_shared<TCPOutbound>(io_ctx);
+}
+
+void TCPOutbound::on_connection_start()
+{
+    m_outboundMsg = "test";
+    boost::asio::async_write(m_socket, boost::asio::buffer(m_outboundMsg), 
+    std::bind(
+        &TCPOutbound::handle_write, 
+        shared_from_this(), // this parameter for method call
+        std::placeholders::_1, // error code
+        std::placeholders::_2 // bytes transferred
+    ));
+}
+
+void TCPOutbound::handle_write(const boost::system::error_code& e, size_t bytes_transferred)
+{
+    if (!e) {
+        std::cout << "Sent " << bytes_transferred << " bytes to the client.\n";
+    }
+    else {
+        std::cerr << "Error in send, code: " << e << std::endl;
+    }
+}
+
+TCPOutbound::TCPOutbound(boost::asio::io_context& io_ctx)
+    : m_socket(io_ctx)
+{
+}
