@@ -4,40 +4,50 @@
 int main(int argc, char* argv[])
 {
     try {
-        int port = 0;
-        if (argc != 2) {
-            std::cerr << "Usage: .\\<exe> <local port>\n";
-            std::cout << "Type port to resolve: ";
-            std::string port_str;
-            std::cin >> port_str;
-            port = std::stoi(port_str);
+
+        int listen_port = 0;
+        std::string connect_addr;
+        std::string send_port;
+        if (argc == 4) {
+            listen_port = std::stoi(argv[1]);
+            connect_addr = argv[2];
+            send_port = argv[3];
+        } else {
+            std::cout << "Type port to recieve messages on: ";
+            std::string cinstr;
+            std::cin >> cinstr;
+            listen_port = std::stoi(cinstr);
+
+            std::cout << "Type address to connect to (try 127.0.0.1): ";
+            std::cin >> cinstr;
+            connect_addr = cinstr;
+
+            std::cout << "Type port to send to: ";
+            std::cin >> cinstr;
+            send_port = cinstr;
         }
-        else {
-            port = std::stoi(argv[1]);
+
+        boost::asio::io_context io;
+
+        RSAMessenger actor(io, listen_port, connect_addr, send_port);
+
+        std::thread io_bg([&] {
+            io.run();
+        });
+
+        std::string console_line;
+        while (std::getline(std::cin, console_line)) {
+            if (console_line == "/exit") {
+                io.stop();
+                break;
+            }
+            else if (console_line == "/reconnect") {
+                actor.reconnect_client();
+            }
+            actor.send(console_line + "\n");
         }
-        RSAMessenger actor(port);
 
-        //using boost::asio::ip::tcp;
-        //boost::asio::io_context io;
-        //tcp::resolver res(io);
-
-        //tcp::resolver::results_type endpoints = res.resolve(argv[1], "13");
-        //tcp::socket socket(io);
-        //boost::asio::connect(socket, endpoints);
-
-        //while (true) {
-        //    std::array<char, 128> buf;
-        //    boost::system::error_code err;
-
-        //    size_t len = socket.read_some(boost::asio::buffer(buf), err);
-
-        //    if (err == boost::asio::error::eof)
-        //        break;
-        //    else if (err)
-        //        throw boost::system::system_error(err);
-
-        //    std::cout.write(buf.data(), len);
-        //}
+        io_bg.join();
     }
     catch (std::exception e) {
         std::cout << "Uncaught exception: " << e.what() << "\n";

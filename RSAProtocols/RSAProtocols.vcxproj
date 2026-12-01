@@ -141,6 +141,8 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\TCPClient.cpp" />
+    <ClCompile Include="src\TCPInbound.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\RSAMessenger.cpp" />
     <ClCompile Include="src\TCPOutbound.cpp" />
@@ -148,6 +150,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\RSAMessenger.hpp" />
+    <ClInclude Include="include\TCPClient.hpp" />
+    <ClInclude Include="include\TCPInbound.hpp" />
     <ClInclude Include="include\TCPOutbound.hpp" />
     <ClInclude Include="include\TCPServer.hpp" />
   </ItemGroup>
