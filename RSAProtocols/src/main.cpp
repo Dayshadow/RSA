@@ -44,7 +44,7 @@ int main(int argc, char* argv[])
             else if (console_line == "/reconnect") {
                 actor.reconnect_client();
             }
-            actor.send(console_line + "\n");
+            actor.send_string(console_line + "\n");
         }
 
         io_bg.join();

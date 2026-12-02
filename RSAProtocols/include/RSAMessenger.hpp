@@ -10,7 +10,7 @@ class RSAMessenger {
 public:
     RSAMessenger(boost::asio::io_context& io_ctx, boost::asio::ip::port_type p_send_port, std::string_view p_connect_addr, std::string_view p_recv_port);
 
-    void send(std::string_view p_msg);
+    void send_string(std::string_view p_msg);
     void reconnect_client();
 private:
     void init_asio(boost::asio::ip::port_type p_send_port, std::string_view p_connect_addr, std::string_view p_recv_port);

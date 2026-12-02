@@ -1,5 +1,6 @@
 #pragma once
 #include <boost/asio.hpp>
+#include <ranges>
 #include <string>
 #include <memory>
 #include <functional>
@@ -19,8 +20,12 @@ public:
     // if this were to be proper, it would use more mutual exclusion.
     void write_outbound();
     void handle_write(const boost::system::error_code& e, size_t bytes_transferred);
+
+    // this is not endian-safe, messages between different architectures may fail. For strings, it should be OK
+    static std::string serialize(std::span<char> buf_view);
 private:
     tcp::socket m_socket;
     std::string m_outboundMsg;
+    // for direct access to the above variable. could write a member func
     friend class TCPServer;
 };

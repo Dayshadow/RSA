@@ -1,5 +1,4 @@
 #include "TCPClient.hpp"
-#include <iostream>
 
 TCPClient::TCPClient(boost::asio::io_context& io_ctx, std::string_view host_name, std::string_view service_name)
     : m_io(io_ctx), m_res(io_ctx)
@@ -40,3 +39,4 @@ void TCPClient::check_and_reconnect()
         async_connect(m_host, m_service);
     }
 }
+

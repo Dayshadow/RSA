@@ -1,6 +1,9 @@
 #pragma once
+#include <iostream>
+#include <ranges>
 #include <boost/asio.hpp>
 #include "TCPInbound.hpp"
+
 
 using boost::asio::ip::tcp;
 

@@ -6,10 +6,10 @@ RSAMessenger::RSAMessenger(boost::asio::io_context& io_ctx, boost::asio::ip::por
     init_asio(p_send_port, p_connect_addr, p_recv_port);
 }
 
-void RSAMessenger::send(std::string_view p_msg)
+void RSAMessenger::send_string(std::string_view p_msg)
 {
     boost::asio::post(m_io, 
-        std::bind(&TCPServer::process_cin_message, m_server, std::string(p_msg)));
+        std::bind(&TCPServer::send_string, m_server, std::string(p_msg)));
 }
 
 void RSAMessenger::reconnect_client()

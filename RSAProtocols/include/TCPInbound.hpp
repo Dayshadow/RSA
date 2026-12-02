@@ -1,8 +1,10 @@
 #pragma once
-#include <boost/asio.hpp>
+#include <iostream>
+#include <ranges>
 #include <string>
 #include <memory>
 #include <functional>
+#include <boost/asio.hpp>
 
 using boost::asio::ip::tcp;
 
@@ -16,6 +18,9 @@ public:
 
     void on_connection_start();
     void handle_read(const boost::system::error_code& e, size_t bytes_transferred);
+
+    // this is not endian-safe, messages between different architectures may fail. For strings, it should be OK
+    std::vector<char> deserialize(std::string p_str);
 private:
     tcp::socket m_socket;
     std::string m_inboundMsg;
