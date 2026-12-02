@@ -29,16 +29,20 @@ void TCPInbound::handle_read(const boost::system::error_code& e, size_t bytes_tr
             return;
         }
         std::string inbound_str = "";
+        // convert from arbitrary char buffer to str. I coulda just kept it as a string to be honest.
         for (auto elm : inbound_buf)
-        inbound_str += elm;
-            
-        std::cout << "[Other]: " << inbound_str;
+            inbound_str += elm;
+        
+        if (m_decryptor) 
+            inbound_str = m_decryptor(inbound_str);
+
+        std::cout << "[Other]: " << inbound_str << "\n";
         m_inboundMsg = "";
         // read loop
         on_connection_start();
     }
     else {
-        std::cerr << "Recieved a non-user TCP message: " << e << std::endl;
+        std::cerr << "\nRecieved a non-user TCP message: " << e << std::endl;
         std::cerr << "You may want to run /reconnect to fix the connection, assuming the other side is up.\n";
         m_socket.close();
     }
@@ -71,7 +75,11 @@ std::vector<char> TCPInbound::deserialize(std::string p_str)
             std::cerr << "Deserialization message parse error! Invalid message character." << std::endl;
             continue;
         }
-        std::cout << digit << std::endl;
     }
     return out;
+}
+
+void TCPInbound::set_decryptor(std::function<std::string(std::string)> p_decryptor)
+{
+    m_decryptor = p_decryptor;
 }

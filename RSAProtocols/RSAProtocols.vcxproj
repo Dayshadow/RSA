@@ -141,6 +141,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\ProtocolsDriver.cpp" />
     <ClCompile Include="src\TCPClient.cpp" />
     <ClCompile Include="src\TCPInbound.cpp" />
     <ClCompile Include="src\main.cpp" />
@@ -149,7 +150,9 @@
     <ClCompile Include="src\TCPServer.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="include\ProtocolsDriver.hpp" />
     <ClInclude Include="include\RSAMessenger.hpp" />
+    <ClInclude Include="include\RSAStringCrypt.hpp" />
     <ClInclude Include="include\TCPClient.hpp" />
     <ClInclude Include="include\TCPInbound.hpp" />
     <ClInclude Include="include\TCPOutbound.hpp" />

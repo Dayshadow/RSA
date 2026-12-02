@@ -521,7 +521,6 @@ void Driver::Verify_Routine()
 
 }
 
-
 std::vector<std::pair<std::filesystem::path, size_t>> find_key_paths(std::string_view signifier) {
     std::vector<std::pair<std::filesystem::path, size_t>> ret;
     for (auto const& entry : std::filesystem::directory_iterator{ "./keys" }) {

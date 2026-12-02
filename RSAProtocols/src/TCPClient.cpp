@@ -23,6 +23,8 @@ void TCPClient::on_connect(std::shared_ptr<TCPInbound> connection, const boost::
     if (!e) {
         std::cout << "Inbound message channel initialized.\n";
         m_inboundPersist = connection;
+        if (m_decryptor)
+            m_inboundPersist->set_decryptor(m_decryptor);
         m_inboundPersist->on_connection_start();
     }
     else {
@@ -38,5 +40,10 @@ void TCPClient::check_and_reconnect()
         std::cout << "Inbound connection was determined to be stale. Reconnecting.\n";
         async_connect(m_host, m_service);
     }
+}
+
+void TCPClient::set_decryption_func(std::function<std::string(std::string)> decrypt_func)
+{
+    m_decryptor = decrypt_func;
 }
 

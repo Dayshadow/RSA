@@ -27,7 +27,7 @@ std::string TCPOutbound::serialize(std::span<char> buf_view)
     std::ostringstream ss;
     ss << std::hex;
     for (char c : buf_view) {
-        ss << std::hex << std::setfill('0') << std::setw(2) << static_cast<int>(c);
+        ss << std::hex << std::setfill('0') << std::setw(2) << static_cast<unsigned int>(static_cast<unsigned char>(c));
     }
     return ss.str() + "\n";
 }
@@ -35,7 +35,7 @@ std::string TCPOutbound::serialize(std::span<char> buf_view)
 void TCPOutbound::handle_write(const boost::system::error_code& e, size_t bytes_transferred)
 {
     if (!e) {
-        std::cout << "[You]: " << m_outboundMsg;
+        std::cout << "[You] (blob, len): " << m_outboundMsg << "\n";
     }
     else {
         std::cerr << "Error in send, code: " << e << std::endl;

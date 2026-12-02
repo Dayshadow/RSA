@@ -20,6 +20,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Primes.hpp" />
+    <ClInclude Include="include\PrintMacros.hpp" />
     <ClInclude Include="include\RSACrypt.hpp" />
     <ClInclude Include="include\SingleCrypt.hpp" />
   </ItemGroup>

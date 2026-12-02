@@ -1,5 +1,7 @@
 #include <iostream>
 #include "RSAMessenger.hpp"
+#include "ProtocolsDriver.hpp"
+
 
 int main(int argc, char* argv[])
 {
@@ -29,7 +31,13 @@ int main(int argc, char* argv[])
 
         boost::asio::io_context io;
 
+        auto [private_keysize, priv_n, priv_d] = Driver::prompt_private_keypair();
+        auto [public_keysize, pub_n, pub_e] = Driver::prompt_public_keypair();
+
         RSAMessenger actor(io, listen_port, connect_addr, send_port);
+        
+        actor.set_private_key(priv_n, priv_d, private_keysize);
+        actor.set_other_public_key(pub_n, pub_e, public_keysize);
 
         std::thread io_bg([&] {
             io.run();
@@ -44,7 +52,9 @@ int main(int argc, char* argv[])
             else if (console_line == "/reconnect") {
                 actor.reconnect_client();
             }
-            actor.send_string(console_line + "\n");
+
+            if (!console_line.empty())
+                actor.send_string(console_line);
         }
 
         io_bg.join();

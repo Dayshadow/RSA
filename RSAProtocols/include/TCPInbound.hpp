@@ -20,8 +20,12 @@ public:
     void handle_read(const boost::system::error_code& e, size_t bytes_transferred);
 
     // this is not endian-safe, messages between different architectures may fail. For strings, it should be OK
+    // in hindsight, I could have used boost's built-in serialization
     std::vector<char> deserialize(std::string p_str);
+
+    void set_decryptor(std::function<std::string(std::string)> p_decryptor);
 private:
     tcp::socket m_socket;
     std::string m_inboundMsg;
+    std::function<std::string(std::string)> m_decryptor;
 };

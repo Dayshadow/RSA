@@ -16,16 +16,17 @@ public:
     tcp::socket& socket() { return m_socket; }
 
     void on_connection_start();
+
+    inline void force_set_message(std::string_view p_msg) { m_outboundMsg = p_msg; }
     // careful- m_outboundMsg must be valid for a period of time after this is called.
     // if this were to be proper, it would use more mutual exclusion.
     void write_outbound();
     void handle_write(const boost::system::error_code& e, size_t bytes_transferred);
 
     // this is not endian-safe, messages between different architectures may fail. For strings, it should be OK
+    // in hindsight, I could have used boost's built-in serialization
     static std::string serialize(std::span<char> buf_view);
 private:
     tcp::socket m_socket;
     std::string m_outboundMsg;
-    // for direct access to the above variable. could write a member func
-    friend class TCPServer;
 };

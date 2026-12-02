@@ -10,7 +10,7 @@ TCPServer::TCPServer(boost::asio::io_context& io_ctx, boost::asio::ip::port_type
 void TCPServer::send_string(std::string p_msg)
 {
     if (m_outboundPersist) {
-        m_outboundPersist->m_outboundMsg = TCPOutbound::serialize(p_msg);
+        m_outboundPersist->force_set_message(TCPOutbound::serialize(p_msg));
         m_outboundPersist->write_outbound();
     }
 }
