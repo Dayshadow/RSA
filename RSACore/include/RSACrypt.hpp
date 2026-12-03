@@ -288,7 +288,6 @@ std::tuple<Crypt::RSAPublicKey<T>, Crypt::RSAPrivateKey<T>> Crypt::RSA_KeyGen()
 
     T p = generate_RSA_prime<T>();
     T q = generate_RSA_prime<T>();
-    //std::cout << p << "\n" << q << "\n";
 
     PrimeProduct_t n = PrimeProduct_t(p) * PrimeProduct_t(q);
     // assume they are truly prime, phi(p * q) = phi(p) * phi(q) = (p - 1) * (q - 1)

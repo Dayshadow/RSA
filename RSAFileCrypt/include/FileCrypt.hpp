@@ -31,12 +31,12 @@ bool Crypt::RSAEncryptFile(std::filesystem::path inputPath, std::filesystem::pat
 
     // filestream buffer to read into blockwise
     std::array<uint8_t, BLOCKSIZE> buff;
-    std::memset(buff.data(), 0, sizeof(buff));
+    buff.fill(0);
 
     // read plaintext as blocks into vector
     while (readStream.read(reinterpret_cast<char*>(&buff[0]), sizeof(buff))) {
         plain_blocks.push_back(buff);
-        std::memset(buff.data(), 0, sizeof(buff));
+        buff.fill(0);
     }
 
     // Get size of the plaintext
@@ -82,7 +82,7 @@ bool Crypt::RSAEncryptFile(std::filesystem::path inputPath, std::filesystem::pat
         chain = Crypt::RSAEncrypt(plain_num ^ (MPuint<RSAPublicKey<T>::KEYWIDTH>(i) << (RSAPublicKey<T>::KEYWIDTH / 2)), key);
 
         std::array<uint8_t, BLOCKSIZE2X> crypt_bin;
-        std::memset(crypt_bin.data(), 0, sizeof(crypt_bin));
+        crypt_bin.fill(0);
         boost::multiprecision::export_bits(chain, crypt_bin.begin(), 8, false);
         cipher_blocks.push_back(crypt_bin);
     }
@@ -99,7 +99,7 @@ bool Crypt::RSAEncryptFile(std::filesystem::path inputPath, std::filesystem::pat
 
     // We need this extra bit of data to properly decrypt without leaving trailing zeros
     std::array<uint8_t, BLOCKSIZE2X> size_footer;
-    std::memset(size_footer.data(), 0, sizeof(size_footer));
+    size_footer.fill(0);
     *reinterpret_cast<size_t*>(size_footer.data()) = readSize;
 
     cipher_blocks.push_back(size_footer);
@@ -133,12 +133,12 @@ bool Crypt::RSADecryptFile(std::filesystem::path inputPath, std::filesystem::pat
 
     // filestream buffer to read into, blockwise
     std::array<uint8_t, BLOCKSIZE2X> buff;
-    std::memset(buff.data(), 0, sizeof(buff));
+    buff.fill(0);
 
     // read ciphertext as blocks into vector
     while (readStream.read(reinterpret_cast<char*>(&buff[0]), sizeof(buff))) {
         cipher_blocks.push_back(buff);
-        std::memset(buff.data(), 0, sizeof(buff));
+        buff.fill(0);
     }
 
     // Get size of the ciphertext
@@ -181,7 +181,7 @@ bool Crypt::RSADecryptFile(std::filesystem::path inputPath, std::filesystem::pat
         chain = Crypt::RSADecrypt(cipher_num, key) ^ (MPuint<RSAPrivateKey<T>::KEYWIDTH>(i) << (RSAPublicKey<T>::KEYWIDTH / 2));
 
         std::array<uint8_t, BLOCKSIZE> plain_bin;
-        std::memset(plain_bin.data(), 0, sizeof(plain_bin));
+        plain_bin.fill(0);
         boost::multiprecision::export_bits(chain.convert_to<MPuint<RSAPrivateKey<T>::KEYWIDTH / 2>>(), plain_bin.begin(), 8, false);
         plain_blocks.push_back(plain_bin);
     }

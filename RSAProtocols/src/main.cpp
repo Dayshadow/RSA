@@ -39,6 +39,7 @@ int main(int argc, char* argv[])
         actor.set_private_key(priv_n, priv_d, private_keysize);
         actor.set_other_public_key(pub_n, pub_e, public_keysize);
 
+        // must be put in the bg to keep console input active
         std::thread io_bg([&] {
             io.run();
         });
@@ -51,6 +52,7 @@ int main(int argc, char* argv[])
             }
             else if (console_line == "/reconnect") {
                 actor.reconnect_client();
+                continue;
             }
 
             if (!console_line.empty())
